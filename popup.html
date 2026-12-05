@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Quick Calendar</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header><img src="icons/icon48.png" width="22" height="22" alt=""><h1>Quick Calendar</h1></header>
+
+  <section id="paste">
+    <label for="raw">Paste text with a date or time</label>
+    <textarea id="raw" rows="4" placeholder="e.g. Team meeting next Friday 2:30pm in Room A101"></textarea>
+    <button id="parse" type="button">Detect</button>
+  </section>
+
+  <div id="formWrap" hidden></div>
+
+  <details id="settings">
+    <summary>Settings</summary>
+    <label class="chk"><input type="checkbox" id="enabled"> Show the calendar button when I highlight text</label>
+    <label class="chk"><input type="checkbox" id="alwaysShow"> Show it even when no date or time is found</label>
+    <label>Google account (email, or number 0, 1, 2…)
+      <input id="authuser" placeholder="Leave empty for your default account">
+    </label>
+    <label>Default duration
+      <select id="duration">
+        <option value="30">30 minutes</option>
+        <option value="60">1 hour</option>
+        <option value="90">1.5 hours</option>
+        <option value="120">2 hours</option>
+      </select>
+    </label>
+    <fieldset class="ai">
+      <legend>✨ AI auto-fill (Gemini)</legend>
+      <label class="chk"><input type="checkbox" id="aiEnabled"> Use AI to read the page and fill in title, date and description</label>
+      <label>Gemini API key
+        <input id="apiKey" type="password" placeholder="Paste your key (starts with AIza…)" autocomplete="off" spellcheck="false">
+      </label>
+      <p class="hint">Get a free key at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>. The key is stored on this device only.</p>
+      <label>Model
+        <input id="model" placeholder="gemini-3.5-flash-lite" spellcheck="false">
+      </label>
+      <label class="chk"><input type="checkbox" id="quickAdd"> Open Google Calendar right after filling in (skip the form)</label>
+      <div class="test"><button id="testAI" type="button">Test AI</button><span id="aiResult"></span></div>
+    </fieldset>
+    <p class="hint">Shortcut <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd>, or right-click → “Add to Google Calendar”.</p>
+  </details>
+
+  <script src="parser.js"></script>
+  <script src="ui.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

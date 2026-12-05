@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Quick Calendar – Highlight to Google Calendar",
+  "short_name": "Quick Calendar",
+  "version": "1.2.0",
+  "description": "Highlight a date or time on any page and add it to Google Calendar in one click. Optional AI (Gemini) fills in the title and details from context.",
+  "permissions": ["contextMenus", "storage"],
+  "host_permissions": ["https://generativelanguage.googleapis.com/*"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["parser.js", "ui.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Quick Calendar",
+    "default_popup": "popup.html",
+    "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png" }
+  },
+  "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "commands": {
+    "open-panel": {
+      "suggested_key": { "default": "Alt+Shift+C" },
+      "description": "Add the highlighted text to Google Calendar"
+    }
+  }
+}
